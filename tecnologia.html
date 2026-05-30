@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📱 Gestión de productos tecnológicos</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: system-ui, 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .card {
+            max-width: 800px;
+            width: 100%;
+            background: #fff;
+            border-radius: 2rem;
+            padding: 1.5rem;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.3);
+        }
+        h1 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #0f172a;
+            margin-top: 0;
+        }
+        h1 small {
+            font-size: 0.7rem;
+            background: #e2e8f0;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-weight: normal;
+        }
+        .productos-lista {
+            background: #f8fafc;
+            border-radius: 1.5rem;
+            padding: 1rem;
+            margin: 1rem 0;
+            max-height: 280px;
+            overflow-y: auto;
+            border: 1px solid #e2e8f0;
+        }
+        .producto-item {
+            background: white;
+            padding: 10px 15px;
+            margin: 8px 0;
+            border-radius: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+        .indice {
+            background: #e2e8f0;
+            border-radius: 40px;
+            padding: 2px 10px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: #334155;
+        }
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0 15px;
+        }
+        button {
+            background: #3b82f6;
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 10px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        button:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+        .btn-peligro {
+            background: #ef4444;
+        }
+        .btn-peligro:hover {
+            background: #dc2626;
+        }
+        .btn-exito {
+            background: #10b981;
+        }
+        input {
+            padding: 10px 16px;
+            border-radius: 60px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.9rem;
+            flex: 1;
+        }
+        .entrada {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .badge {
+            background: #e0f2fe;
+            padding: 8px 12px;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            text-align: center;
+            margin-top: 10px;
+        }
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #64748b;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>📱 Tecnología en oferta <small>push · pop · shift · sort</small></h1>
+    <p>✅ Arreglo inicial: 5 productos populares</p>
+
+    <!-- Zona para agregar nuevo producto -->
+    <div class="entrada">
+        <input type="text" id="nuevoProducto" placeholder="Ej: Smartwatch, Auriculares, Laptop..." autocomplete="off">
+        <button id="btnPush">➕ Push (al final)</button>
+    </div>
+
+    <!-- Botones de operaciones -->
+    <div class="btn-group">
+        <button id="btnPop" class="btn-peligro">🗑️ Pop (elimina último)</button>
+        <button id="btnShift" class="btn-peligro">⬅️ Shift (elimina primero)</button>
+        <button id="btnSort" class="btn-exito">🔤 Sort (ordenar A-Z)</button>
+    </div>
+
+    <!-- Lista dinámica de productos -->
+    <div class="productos-lista" id="listaProductos">
+        <!-- Aquí se renderiza con forEach -->
+    </div>
+    <div id="mensajeAccion" class="badge">💡 Haz clic en cualquier botón para ver el efecto</div>
+    <footer>🔥 push, pop, shift, sort (todos modifican el arreglo original)</footer>
+</div>
+
+<script>
+    // 1. Arreglo inicial con productos tecnológicos populares
+    let productos = ["iPhone 15", "Samsung Galaxy S24", "MacBook Pro", "PlayStation 5", "AirPods Pro"];
+
+    // 2. Referencias del DOM
+    const listaContainer = document.getElementById("listaProductos");
+    const mensajeDiv = document.getElementById("mensajeAccion");
+    const inputNuevo = document.getElementById("nuevoProducto");
+
+    // 3. Función para mostrar el arreglo usando forEach
+    function renderizarLista() {
+        listaContainer.innerHTML = "";
+
+        if (productos.length === 0) {
+            listaContainer.innerHTML = '<div style="text-align:center; padding:20px;">📭 No hay productos. Agrega usando "Push"</div>';
+            return;
+        }
+
+        productos.forEach((producto, indice) => {
+            const itemDiv = document.createElement("div");
+            itemDiv.className = "producto-item";
+            itemDiv.innerHTML = `
+                <span><strong>${escapeHtml(producto)}</strong></span>
+                <span class="indice">#${indice + 1} (índice ${indice})</span>
+            `;
+            listaContainer.appendChild(itemDiv);
+        });
+    }
+
+    function escapeHtml(texto) {
+        if (!texto) return "";
+        return texto.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function mostrarMensaje(texto, esError = false) {
+        mensajeDiv.innerHTML = texto;
+        mensajeDiv.style.background = esError ? "#fee2e2" : "#dcfce7";
+        mensajeDiv.style.color = esError ? "#b91c1c" : "#166534";
+        setTimeout(() => {
+            mensajeDiv.style.background = "#e0f2fe";
+            mensajeDiv.style.color = "#0c4a6e";
+            mensajeDiv.innerHTML = "✅ Listo. Puedes seguir probando los métodos.";
+        }, 1800);
+    }
+
+    // Métodos
+    function metodoPush() {
+        const nuevo = inputNuevo.value.trim();
+        if (nuevo === "") {
+            mostrarMensaje("❌ Escribe un producto antes de usar Push", true);
+            return;
+        }
+        productos.push(nuevo);
+        inputNuevo.value = "";
+        renderizarLista();
+        mostrarMensaje(`✨ Push: se agregó "${nuevo}" al FINAL del arreglo.`);
+    }
+
+    function metodoPop() {
+        if (productos.length === 0) {
+            mostrarMensaje("⚠️ No hay productos para eliminar con Pop", true);
+            return;
+        }
+        const eliminado = productos.pop();
+        renderizarLista();
+        mostrarMensaje(`🗑️ Pop: se eliminó "${eliminado}" (último elemento).`);
+    }
+
+    function metodoShift() {
+        if (productos.length === 0) {
+            mostrarMensaje("⚠️ No hay productos para eliminar con Shift", true);
+            return;
+        }
+        const eliminado = productos.shift();
+        renderizarLista();
+        mostrarMensaje(`⬅️ Shift: se eliminó "${eliminado}" (primer elemento).`);
+    }
+
+    function metodoSort() {
+        if (productos.length === 0) {
+            mostrarMensaje("⚠️ No hay productos para ordenar", true);
+            return;
+        }
+        productos.sort();
+        renderizarLista();
+        mostrarMensaje(`🔤 Sort: arreglo ordenado alfabéticamente (A → Z).`);
+    }
+
+    // Eventos
+    document.getElementById("btnPush").addEventListener("click", metodoPush);
+    document.getElementById("btnPop").addEventListener("click", metodoPop);
+    document.getElementById("btnShift").addEventListener("click", metodoShift);
+    document.getElementById("btnSort").addEventListener("click", metodoSort);
+
+    inputNuevo.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") metodoPush();
+    });
+
+    // Render inicial
+    renderizarLista();
+    mostrarMensaje("🎉 Arreglo inicial con 5 productos. ¡Prueba push, pop, shift y sort!");
+</script>
+</body>
+</html>

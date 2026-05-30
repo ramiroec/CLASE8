@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>📚 Arreglos: push y forEach</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f3;
+            text-align: center;
+            padding: 30px;
+        }
+        .container {
+            background: white;
+            max-width: 500px;
+            margin: auto;
+            border-radius: 90px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 5px;
+        }
+        button:hover {
+            background: #1f5e7a;
+        }
+        ul {
+            text-align: left;
+            background: #f4f9fc;
+            border-radius: 20px;
+            padding: 20px 30px;
+            list-style-type: none;
+        }
+        li {
+            padding: 5px 0;
+            border-bottom: 1px solid #cbd5e1;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>🐶 Lista de mascotas</h2>
+    <p><strong>push()</strong> agrega elementos al final del arreglo.<br>
+    <strong>forEach()</strong> recorre el arreglo y muestra cada elemento.</p>
+
+    <button id="agregarBtn">➕ Agregar mascota (push)</button>
+    <button id="mostrarBtn">🔁 Mostrar lista (forEach)</button>
+
+    <h3>📋 Mascotas actuales:</h3>
+    <ul id="listaMascotas">
+        <li>🐕 Perro</li>
+        <li>🐈 Gato</li>
+    </ul>
+</div>
+
+<script>
+    // 1. Creamos un arreglo con valores iniciales
+    let mascotas = ["Perro", "Gato"];
+
+    // Referencias a elementos del HTML
+    const btnAgregar = document.getElementById("agregarBtn");
+    const btnMostrar = document.getElementById("mostrarBtn");
+    const listaHtml = document.getElementById("listaMascotas");
+
+    // 2. Función para mostrar el arreglo usando forEach
+    function mostrarMascotas() {
+        // Limpiar la lista del HTML
+        listaHtml.innerHTML = "";
+
+        // Recorrer el arreglo con forEach
+        mascotas.forEach(function(mascota) {
+            // Por cada elemento, crear un <li> y agregarlo
+            const li = document.createElement("li");
+            // Agregamos un emoji según la mascota (solo para divertir)
+            if (mascota.toLowerCase() === "perro") li.innerHTML = "🐕 " + mascota;
+            else if (mascota.toLowerCase() === "gato") li.innerHTML = "🐈 " + mascota;
+            else if (mascota.toLowerCase() === "conejo") li.innerHTML = "🐇 " + mascota;
+            else if (mascota.toLowerCase() === "hamster") li.innerHTML = "🐹 " + mascota;
+            else if (mascota.toLowerCase() === "pez") li.innerHTML = "🐟 " + mascota;
+            else if (mascota.toLowerCase() === "pajaro") li.innerHTML = "🐦 " + mascota;
+            else if (mascota.toLowerCase() === "tortuga") li.innerHTML = "🐢 " + mascota;
+            else if (mascota.toLowerCase() === "loro") li.innerHTML = "🦜 " + mascota;
+            else if (mascota.toLowerCase() === "chancho") li.innerHTML = "🐷 " + mascota;
+            else li.innerHTML = "🐾 " + mascota;
+            listaHtml.appendChild(li);
+        });
+
+        // Si el arreglo está vacío, mostrar mensaje
+        if (mascotas.length === 0) {
+            listaHtml.innerHTML = "<li>⚠️ No hay mascotas. Agrega una.</li>";
+        }
+    }
+
+    // 3. Función para agregar una nueva mascota usando push
+    function agregarMascota() {
+        let nuevaMascota = prompt("✏️ Escribe el nombre de una mascota:", "Conejo");
+        if (nuevaMascota && nuevaMascota.trim() !== "") {
+            mascotas.push(nuevaMascota.trim());   // push agrega al final
+            mostrarMascotas();                    // actualizar la lista
+        } else {
+            alert("No ingresaste ningún nombre.");
+        }
+    }
+
+    // Eventos de los botones
+    btnAgregar.addEventListener("click", agregarMascota);
+    btnMostrar.addEventListener("click", mostrarMascotas);
+
+    // Mostrar lista inicial al cargar la página
+    mostrarMascotas();
+</script>
+</body>
+</html>

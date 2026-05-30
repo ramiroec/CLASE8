@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>👨‍🎓 Curso FullStack - Lista de Alumnos</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1e293b;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: #0f172a;
+            max-width: 550px;
+            width: 100%;
+            border-radius: 32px;
+            padding: 25px;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.4);
+            border: 1px solid #334155;
+        }
+        h2 {
+            color: #facc15;
+            text-align: center;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        p {
+            color: #cbd5e1;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        .input-group {
+            display: flex;
+            gap: 12px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        input {
+            flex: 1;
+            padding: 12px 16px;
+            border-radius: 60px;
+            border: none;
+            background: #334155;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+        }
+        input::placeholder {
+            color: #94a3b8;
+        }
+        button {
+            background: #facc15;
+            border: none;
+            padding: 0 24px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #0f172a;
+        }
+        button:hover {
+            background: #eab308;
+            transform: scale(1.02);
+        }
+        .lista-alumnos {
+            background: #1e293b;
+            border-radius: 24px;
+            padding: 8px 0;
+            margin-top: 15px;
+            max-height: 320px;
+            overflow-y: auto;
+        }
+        .alumno-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            border-bottom: 1px solid #334155;
+            color: #e2e8f0;
+            font-weight: 500;
+        }
+        .alumno-item:last-child {
+            border-bottom: none;
+        }
+        .emoji {
+            font-size: 1.4rem;
+        }
+        .contador {
+            text-align: center;
+            font-size: 0.8rem;
+            margin-top: 15px;
+            color: #94a3b8;
+        }
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            margin-top: 20px;
+            color: #475569;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>
+        <span>📚</span> FullStack · Alumnos <span>👨‍💻</span>
+    </h2>
+    <p><code>push()</code> agrega alumnos · <code>forEach()</code> los muestra</p>
+
+    <div class="input-group">
+        <input type="text" id="nombreAlumno" placeholder="Ej: Ana García, Luis Pérez..." autocomplete="off">
+        <button id="btnAgregar">➕ Agregar</button>
+    </div>
+
+    <div id="listaContainer" class="lista-alumnos">
+        <!-- Aquí se renderizará la lista con forEach -->
+    </div>
+    <div id="contador" class="contador"></div>
+    <footer>✨ Cada nuevo alumno se agrega con <strong>push</strong> y se pinta con <strong>forEach</strong></footer>
+</div>
+
+<script>
+    // 1. Arreglo inicial con algunos alumnos
+    let alumnos = ["María López", "Carlos Sánchez", "Lucía Fernández"];
+
+    // 2. Elementos del DOM
+    const inputNombre = document.getElementById("nombreAlumno");
+    const btnAgregar = document.getElementById("btnAgregar");
+    const listaContainer = document.getElementById("listaContainer");
+    const contadorSpan = document.getElementById("contador");
+
+    // 3. Función que muestra todos los alumnos usando forEach
+    function renderizarLista() {
+        // Limpiar el contenedor
+        listaContainer.innerHTML = "";
+
+        // Si no hay alumnos, mostrar mensaje
+        if (alumnos.length === 0) {
+            listaContainer.innerHTML = '<div class="alumno-item" style="justify-content:center;">📭 No hay alumnos inscritos aún</div>';
+            contadorSpan.innerText = "📌 Total: 0 alumnos";
+            return;
+        }
+
+        // Recorrer el arreglo con forEach y crear el HTML
+        alumnos.forEach((alumno, indice) => {
+            // Creamos un div para cada alumno
+            const itemDiv = document.createElement("div");
+            itemDiv.className = "alumno-item";
+            // Emoji divertido según el índice o aleatorio
+            const emojis = ["👩‍🎓", "👨‍🎓", "🧑‍💻", "👩‍💻", "🌟"];
+            const emoji = emojis[indice % emojis.length];
+            itemDiv.innerHTML = `
+                <span class="emoji">${emoji}</span>
+                <span style="flex:1;">${escapeHtml(alumno)}</span>
+                <span style="font-size:0.7rem; color:#facc15;">#${indice+1}</span>
+            `;
+            listaContainer.appendChild(itemDiv);
+        });
+
+        // Actualizar contador
+        contadorSpan.innerText = `📌 Total alumnos: ${alumnos.length}`;
+    }
+
+    // Función auxiliar para evitar inyección HTML
+    function escapeHtml(texto) {
+        if (!texto) return "";
+        return texto.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // 4. Función para agregar un nuevo alumno usando push
+    function agregarAlumno() {
+        let nombre = inputNombre.value.trim();
+        if (nombre === "") {
+            alert("✏️ Por favor, escribe el nombre del alumno.");
+            return;
+        }
+        // Agregar al arreglo con push
+        alumnos.push(nombre);
+        // Limpiar el input
+        inputNombre.value = "";
+        // Volver a pintar la lista actualizada
+        renderizarLista();
+    }
+
+    // 5. Evento del botón
+    btnAgregar.addEventListener("click", agregarAlumno);
+
+    // También se puede agregar con la tecla Enter
+    inputNombre.addEventListener("keypress", (event) => {
+        if (event.key === "Enter") {
+            agregarAlumno();
+        }
+    });
+
+    // 6. Renderizar la lista inicial
+    renderizarLista();
+</script>
+</body>
+</html>
